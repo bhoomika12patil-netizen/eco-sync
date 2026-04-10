@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: monospace;
+    --radius: 0.75rem;
+
+    --background: 0.145 0.016 255;
+    --foreground: 0.93 0.01 260;
+    --card: 0.18 0.018 255;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.18 0.018 255;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.68 0.16 190;
+    --primary-foreground: 0.145 0.016 190;
+
+    --secondary: 0.21 0.025 160;
+    --secondary-foreground: 0.88 0.01 160;
+    --muted: 0.21 0.025 255;
+    --muted-foreground: 0.55 0.01 260;
+
+    --accent: 0.62 0.14 150;
+    --accent-foreground: 0.145 0.016 150;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.93 0.01 25;
+
+    --border: 0.28 0.02 255;
+    --input: 0.28 0.02 255;
+    --ring: 0.68 0.16 190;
+
+    --chart-1: 0.68 0.16 190;
+    --chart-2: 0.62 0.14 150;
+    --chart-3: 0.65 0.18 85;
+    --chart-4: 0.72 0.15 75;
+    --chart-5: 0.58 0.12 200;
+
+    --sidebar: 0.18 0.018 255;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.68 0.16 190;
+    --sidebar-primary-foreground: 0.145 0.016 190;
+    --sidebar-accent: 0.21 0.025 160;
+    --sidebar-accent-foreground: 0.88 0.01 160;
+    --sidebar-border: 0.28 0.02 255;
+    --sidebar-ring: 0.68 0.16 190;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.68 0.16 190),
+      oklch(0.62 0.14 150)
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      oklch(0.62 0.14 150),
+      oklch(0.72 0.15 75)
+    );
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0.145 0.016 255;
+    --foreground: 0.93 0.01 260;
+    --card: 0.18 0.018 255;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.18 0.018 255;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.68 0.16 190;
+    --primary-foreground: 0.145 0.016 190;
+
+    --secondary: 0.21 0.025 160;
+    --secondary-foreground: 0.88 0.01 160;
+    --muted: 0.21 0.025 255;
+    --muted-foreground: 0.55 0.01 260;
+
+    --accent: 0.62 0.14 150;
+    --accent-foreground: 0.145 0.016 150;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.93 0.01 25;
+
+    --border: 0.28 0.02 255;
+    --input: 0.28 0.02 255;
+    --ring: 0.68 0.16 190;
+
+    --chart-1: 0.68 0.16 190;
+    --chart-2: 0.62 0.14 150;
+    --chart-3: 0.65 0.18 85;
+    --chart-4: 0.72 0.15 75;
+    --chart-5: 0.58 0.12 200;
+
+    --sidebar: 0.18 0.018 255;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.68 0.16 190;
+    --sidebar-primary-foreground: 0.145 0.016 190;
+    --sidebar-accent: 0.21 0.025 160;
+    --sidebar-accent-foreground: 0.88 0.01 160;
+    --sidebar-border: 0.28 0.02 255;
+    --sidebar-ring: 0.68 0.16 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    color-scheme: dark;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("https://fonts.gstatic.com/s/spacegrotesk/v16/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gozuEnF.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K62xg.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-bg-primary {
+    background: var(--gradient-primary);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 10px 30px -5px rgba(104, 211, 145, 0.15);
+  }
+
+  .shadow-glow-teal {
+    box-shadow: 0 0 30px -10px oklch(0.68 0.16 190 / 0.3);
+  }
+
+  .shadow-glow-green {
+    box-shadow: 0 0 30px -10px oklch(0.62 0.14 150 / 0.3);
+  }
+
+  .border-teal {
+    border-color: oklch(0.68 0.16 190);
+  }
+
+  .border-green {
+    border-color: oklch(0.62 0.14 150);
+  }
+
+  .text-metric-amber {
+    color: oklch(0.72 0.15 75);
+  }
+
+  .text-metric-green {
+    color: oklch(0.62 0.14 150);
+  }
+
+  .text-metric-teal {
+    color: oklch(0.68 0.16 190);
+  }
+}

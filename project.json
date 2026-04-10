@@ -1,0 +1,23 @@
+{
+  "overview": "Eco-Sync is an animated product showcase for eco-friendly tech gadgets — smartwatches, headphones, earbuds, and fitness bands. It features a live metrics dashboard, tabbed product gallery with like/favorite functionality, and social login options (Facebook, Gmail, Phone) powered by Internet Identity.",
+  "features": [
+    "Animated hero section with geometric canvas and floating particles",
+    "Live feed panel showing battery, Wi-Fi, and carbon footprint metrics",
+    "Interactive product gallery with smartwatches, headphones, earbuds, and fitness bands",
+    "Like/favorite buttons per product with per-user tracking",
+    "Tab navigation between 3D Products and Pola sections",
+    "Login modal with Facebook, Gmail, and Phone branded buttons",
+    "Profile dropdown in header after login with logout",
+    "Guest browsing — view products without logging in"
+  ],
+  "category": "e-commerce-retail",
+  "tags": [
+    "eco-tech",
+    "product-showcase",
+    "authentication",
+    "social-login",
+    "animated",
+    "teal-theme"
+  ],
+  "last_updated": "2026-04-10T08:27:15.850Z"
+}

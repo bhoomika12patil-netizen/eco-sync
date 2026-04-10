@@ -1,0 +1,43 @@
+// Version: 1.0.0
+type Category__403107212 = {#Earbud; #FitnessBand; #Headphone; #Smartwatch};
+type InteractionType__724199645 = {#Like; #StoreClick; #View};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ProductId__160010635 = Nat;
+type ProductId__324763372 = ProductId__160010635;
+type ProductInternal__286717409 =
+  {
+    category : Category__403107212;
+    description : Text;
+    id : ProductId__324763372;
+    imageUrl : Text;
+    var inStock : Bool;
+    var likeCount : Nat;
+    name : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__384207765 = Timestamp__301639476;
+type UserId__158757552 = Principal;
+type UserId__700774284 = UserId__158757552;
+type UserInteraction__572877274 =
+  {
+    interactionType : InteractionType__724199645;
+    productId : ProductId__324763372;
+    timestamp : Timestamp__384207765;
+    userId : UserId__700774284
+  };
+actor {
+  stable interactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserInteraction__572877274]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextProductId : {var value : Nat};
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ProductInternal__286717409]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,63 @@
+type Tab = 
+ variant {
+   Pola;
+   Products3D;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   category: Category;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   inStock: bool;
+   likeCount: nat;
+   name: text;
+ };
+type InteractionType = 
+ variant {
+   Like;
+   StoreClick;
+   View;
+ };
+type Category = 
+ variant {
+   Earbud;
+   FitnessBand;
+   Headphone;
+   Smartwatch;
+ };
+service : {
+  addProduct: (name: text, category: Category, description: text, imageUrl:
+   text, inStock: bool) -> (variant {
+                              err: text;
+                              ok: nat;
+                            });
+  deleteProduct: (id: nat) -> (variant {
+                                 err: text;
+                                 ok;
+                               });
+  getProduct: (id: nat) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getProductsByTab: (tab: Tab) -> (vec Product) query;
+  getTopLikedProducts: (limit: nat) -> (vec Product) query;
+  likeProduct: (productId: nat) -> (variant {
+                                      err: text;
+                                      ok: nat;
+                                    });
+  recordInteraction: (productId: nat, interactionType: InteractionType) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  unlikeProduct: (productId: nat) -> (variant {
+                                        err: text;
+                                        ok: nat;
+                                      });
+  updateProduct: (id: nat, name: text, category: Category, description: 
+   text, imageUrl: text, inStock: bool) -> (variant {
+                                              err: text;
+                                              ok;
+                                            });
+}
